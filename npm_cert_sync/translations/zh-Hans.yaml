@@ -1,0 +1,25 @@
+configuration:
+  domain:
+    name: 校验域名（可选）
+    description: 需要校验的域名/SAN（例如 www.example.com）。配置后会自动匹配包含该域名的证书；留空则不限制域名。
+  npm_slug:
+    name: NPM 加载项标识 (Slug)
+    description: Nginx Proxy Manager 在 /app_configs 下的目录名，默认为 a0d7b954_nginxproxymanager。
+  cert_subdir:
+    name: 证书子目录（可选）
+    description: 指定 letsencrypt/live 下的目录名（例如 npm-2）。留空则自动扫描并选择有效期最长的合法证书。
+  interval_minutes:
+    name: 定时兜底检查间隔（分钟）
+    description: 周期性检查间隔，单位为分钟（最小 5，默认 60）。
+  min_valid_hours:
+    name: 最小剩余有效期（小时）
+    description: 若源证书剩余有效期小于该值，则拒绝同步（默认 24 小时）。
+  backup_keep_count:
+    name: 备份保留份数
+    description: 在 /ssl/npm_cert_sync_backups 目录下保留的历史备份数量（设为 0 则不备份，默认 5）。
+  watch_changes:
+    name: 实时监听证书变更
+    description: 开启后通过 inotify 实时监听 NPM 证书目录，续签后几秒内自动同步，无需等待定时周期。
+  webhook_id:
+    name: Home Assistant Webhook ID（可选）
+    description: 证书更新后通知 Home Assistant 执行自动化（如重启 Asterisk）的本地私密 Webhook ID。

@@ -1,0 +1,37 @@
+name: NPM Certificate Sync
+slug: npm_cert_sync
+version: "1.1.0"
+description: Sync Let's Encrypt certificates from Nginx Proxy Manager to /ssl with timestamped backups and Webhook restart notification.
+url: https://github.com/Yunlliang/ha-addon-npm-cert-sync
+arch:
+  - aarch64
+  - amd64
+  - armhf
+  - armv7
+  - i386
+startup: services
+boot: auto
+init: false
+map:
+  - type: all_app_configs
+    read_only: true
+  - type: ssl
+    read_only: false
+options:
+  domain: ""
+  npm_slug: "a0d7b954_nginxproxymanager"
+  cert_subdir: ""
+  interval_minutes: 60
+  min_valid_hours: 24
+  backup_keep_count: 5
+  watch_changes: true
+  webhook_id: ""
+schema:
+  domain: str?
+  npm_slug: str
+  cert_subdir: str?
+  interval_minutes: int(5,1440)
+  min_valid_hours: int(1,720)
+  backup_keep_count: int(0,50)
+  watch_changes: bool
+  webhook_id: password?

@@ -1,0 +1,25 @@
+configuration:
+  domain:
+    name: Domain (optional)
+    description: Expected domain/SAN to validate and auto-select the certificate (e.g. www.example.com). Leave empty to accept any valid certificate.
+  npm_slug:
+    name: NPM Add-on Slug
+    description: Folder name of the Nginx Proxy Manager add-on under /app_configs (default is a0d7b954_nginxproxymanager).
+  cert_subdir:
+    name: Certificate Subdirectory (optional)
+    description: Specific subfolder under letsencrypt/live (e.g. npm-2). Leave empty to automatically pick the valid certificate with the latest expiry.
+  interval_minutes:
+    name: Fallback Check Interval (minutes)
+    description: Periodic check interval in minutes (minimum 5, default 60).
+  min_valid_hours:
+    name: Minimum Remaining Validity (hours)
+    description: Refuse to sync certificates expiring within this many hours (default 24).
+  backup_keep_count:
+    name: Backups to Keep
+    description: Number of timestamped certificate backups to keep under /ssl/npm_cert_sync_backups (0 disables backup).
+  watch_changes:
+    name: Watch for Instant Renewals
+    description: Use inotify to detect certificate renewals immediately instead of waiting for the next polling interval.
+  webhook_id:
+    name: Home Assistant Webhook ID (optional)
+    description: Secret local Webhook ID to trigger a Home Assistant automation (e.g. restart Asterisk) after a certificate update.
